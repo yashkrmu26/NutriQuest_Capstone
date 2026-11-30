@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="NutriQuest makes nutrition learning fun and approachable.">
+
+    <title>NutriQuest | Nutrition Adventure</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="mode-neutral">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <a class="brand" href="#home">
+            <span class="brand-mark">N</span>
+            NutriQuest
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav id="navLinks">
+            <a href="#learn">Library</a>
+            <a href="#food">Food Explorer</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#rank">My Progress</a>
+        </nav>
+
+        <div class="user-tools">
+            <span id="userGreeting"></span>
+
+            <button class="text-btn" id="switchMode">
+                Change age group
+            </button>
+
+            <button class="text-btn" id="logoutBtn">
+                Log out
+            </button>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- LOGIN SCREEN -->
+        <section id="loginScreen" class="login-screen">
+
+            <div class="login-card">
+
+                <div class="login-logo">🌱</div>
+
+                <p class="eyebrow">
+                    WELCOME TO YOUR NUTRITION QUEST
+                </p>
+
+                <h1>
+                    Learn about food.<br>
+                    <span>Grow your knowledge.</span>
+                </h1>
+
+                <p class="muted">
+                    Enter a display name to begin your adventure.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="displayName">
+                        Your display name
+                    </label>
+
+                    <input
+                        id="displayName"
+                        maxlength="24"
+                        required
+                        placeholder="e.g. FoodExplorer"
+                    >
+
+                    <button class="button primary full" type="submit">
+                        Continue →
+                    </button>
+
+                </form>
+
+                <p class="login-note">
+                    No password or personal details needed.
+                    This demo keeps progress in this browser.
+                </p>
+
+            </div>
+
+            <div class="login-side">
+
+                <div class="login-fruit">
+                    🥑🍓🥦🍊
+                </div>
+
+                <h2>
+                    Small discoveries.<br>
+                    Big curiosity.
+                </h2>
+
+                <p>
+                    Choose a learning style that suits your age.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- AGE SELECTION SCREEN -->
+        <section id="ageScreen" class="age-screen hidden">
+
+            <div class="age-heading">
+
+                <p class="eyebrow">
+                    CHOOSE YOUR ADVENTURE
+                </p>
+
+                <h1>
+                    Who is exploring today?
+                </h1>
+
+                <p class="muted">
+                    We'll adjust the look and reading style,
+                    not the learning essentials.
+                </p>
+
+            </div>
+
+            <div class="age-options">
+
+                <button class="age-card kids" data-mode="kids">
+
+                    <span class="age-illustration">
+                        🦄🍉🪴
+                    </span>
+
+                    <span class="age-tag">
+                        12 and under
+                    </span>
+
+                    <h2>
+                        Junior Quest
+                    </h2>
+
+                    <p>
+                        Bright colours, friendly cards, playful facts
+                        and fun quizzes.
+                    </p>
+
+                    <span class="age-start">
+                        Let's explore! →
+                    </span>
+
+                </button>
+
+                <button class="age-card grown" data-mode="grown">
+
+                    <span class="age-illustration">
+                        🧠🥗📚
+                    </span>
+
+                    <span class="age-tag">
+                        Above 12
+                    </span>
+
+                    <h2>
+                        Explorer Lab
+                    </h2>
+
+                    <p>
+                        Clean design, organized nutrient guides,
+                        deeper details and challenges.
+                    </p>
+
+                    <span class="age-start">
+                        Enter the lab →
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MAIN WEBSITE -->
+        <div id="website" class="hidden">
+
+            <!-- HERO SECTION -->
+            <section class="hero" id="home">
+
+                <div class="hero-copy">
+
+                    <p class="eyebrow" id="heroEyebrow">
+                        YOUR NUTRITION ADVENTURE STARTS HERE
+                    </p>
+
+                    <h1 id="heroTitle">
+                        Fuel your curiosity.<br>
+                        <span>Level up your knowledge.</span>
+                    </h1>
+
+                    <p class="hero-intro" id="heroIntro">
+                        Discover how nutrients work, explore the foods
+                        that contain them, and challenge yourself.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a class="button primary" href="#learn">
+                            Explore the library ↗
+                        </a>
+
+                        <a class="button secondary" href="#quiz">
+                            Take a quiz
+                        </a>
+
+                    </div>
+
+                    <div class="hero-note">
+                        ✦ Learn at your pace. Explore with curiosity.
+                    </div>
+
+                </div>
+
+                <div class="hero-art">
+
+                    <div class="orbit orbit1"></div>
+                    <div class="orbit orbit2"></div>
+
+                    <div class="food-emoji" id="heroEmoji">
+                        🥑
+                    </div>
+
+                    <div class="floating f1">🥕</div>
+                    <div class="floating f2">🍓</div>
+                    <div class="floating f3">🥦</div>
+                    <div class="floating f4">🍊</div>
+
+                    <div class="art-label" id="artLabel">
+                        Eat • Learn • Explore
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <article>
+                    <strong>13+</strong>
+                    <span>Vitamin & mineral guides</span>
+                </article>
+
+                <article>
+                    <strong>3</strong>
+                    <span>Macro topics</span>
+                </article>
+
+                <article>
+                    <strong>5</strong>
+                    <span>Quiz questions</span>
+                </article>
+
+                <article>
+                    <strong>∞</strong>
+                    <span>Curiosity</span>
+                </article>
+
+            </section>
+
+            <!-- LEARNING LIBRARY -->
+            <section class="section" id="learn">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            LEARNING LIBRARY
+                        </p>
+
+                        <h2>
+                            Explore the building blocks
+                        </h2>
+
+                        <p class="muted" id="libraryIntro">
+                            Choose a topic and discover what makes it important.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- TOPIC CARDS -->
+                <div class="topic-grid">
+
+                    <article class="topic-card vitamin">
+
+                        <div class="topic-icon">
+                            🍋
+                        </div>
+
+                        <span class="pill">
+                            MICRONUTRIENTS
+                        </span>
+
+                        <h3>
+                            Vitamins
+                        </h3>
+
+                        <p>
+                            Explore their roles, food sources and
+                            deficiency information.
+                        </p>
+
+                        <a href="#vitaminDetails">
+                            Explore vitamins →
+                        </a>
+
+                    </article>
+
+                    <article class="topic-card mineral">
+
+                        <div class="topic-icon">
+                            🫘
+                        </div>
+
+                        <span class="pill">
+                            MICRONUTRIENTS
+                        </span>
+
+                        <h3>
+                            Minerals
+                        </h3>
+
+                        <p>
+                            Discover minerals that support bones,
+                            muscles and other functions.
+                        </p>
+
+                        <a href="#mineralDetails">
+                            Explore minerals →
+                        </a>
+
+                    </article>
+
+                    <article class="topic-card macro">
+
+                        <div class="topic-icon">
+                            🌾
+                        </div>
+
+                        <span class="pill">
+                            MACRONUTRIENTS
+                        </span>
+
+                        <h3>
+                            Macros
+                        </h3>
+
+                        <p>
+                            Learn about carbohydrates, proteins
+                            and fats.
+                        </p>
+
+                        <a href="#macroDetails">
+                            Explore macros →
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <!-- LIBRARY SEARCH AND FILTERS -->
+                <div class="library-controls">
+
+                    <input
+                        type="search"
+                        id="nutrientSearch"
+                        placeholder="Search nutrient names, roles or foods..."
+                    >
+
+                    <div class="filter-buttons">
+
+                        <button class="filter-btn active" data-filter="all">
+                            All
+                        </button>
+
+                        <button class="filter-btn" data-filter="vitamin">
+                            Vitamins
+                        </button>
+
+                        <button class="filter-btn" data-filter="mineral">
+                            Minerals
+                        </button>
+
+                        <button class="filter-btn" data-filter="macro">
+                            Macros
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="combinedLibrary" class="detail-grid"></div>
+
+            </section>
+
+            <!-- FOOD EXPLORER -->
+            <section class="section" id="food">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            FOOD EXPLORER
+                        </p>
+
+                        <h2>
+                            Find foods by nutrient
+                        </h2>
+
+                        <p class="muted">
+                            Search food sources and explore
+                            a variety of choices.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="searchbar">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="foodSearch"
+                        type="search"
+                        placeholder="Try iron, vitamin C, lentils..."
+                        aria-label="Search food sources"
+                    >
+
+                </div>
+
+                <div class="food-grid" id="foodGrid"></div>
+
+            </section>
+
+            <!-- QUIZ SECTION -->
+            <section class="quiz-section" id="quiz">
+
+                <div class="quiz-wrap">
+
+                    <div class="quiz-intro">
+
+                        <p class="eyebrow">
+                            KNOWLEDGE CHALLENGE
+                        </p>
+
+                        <h2>
+                            Ready to test<br>
+                            your knowledge?
+                        </h2>
+
+                        <p>
+                            Answer questions, earn XP and keep learning.
+                        </p>
+
+                        <div class="quiz-meta">
+
+                            <span>
+                                ⚡ 10 XP per correct answer
+                            </span>
+
+                            <span>
+                                ✦ Learn as you play
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- QUIZ PANEL -->
+                    <div class="quiz-panel" id="quizPanel">
+
+                        <div class="quiz-top">
+
+                            <span id="quizProgress">
+                                QUESTION 1 / 5
+                            </span>
+
+                            <span class="xp-chip">
+                                ⚡ +10 XP
+                            </span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div
+                                class="progress-fill"
+                                id="quizProgressBar"
+                            ></div>
+
+                        </div>
+
+                        <h3 id="questionText"></h3>
+
+                        <div class="answers" id="answerList"></div>
+
+                        <p
+                            id="feedback"
+                            class="feedback"
+                            aria-live="polite"
+                        ></p>
+
+                        <button
+                            class="button primary full"
+                            id="nextQuestion"
+                            disabled
+                        >
+                            Check answer
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PROGRESS AND LEADERBOARD -->
+            <section class="section ranking" id="rank">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            YOUR PROGRESS
+                        </p>
+
+                        <h2>
+                            Quest leaderboard
+                        </h2>
+
+                        <p class="muted">
+                            Demo leaderboard. Scores are saved
+                            locally in your browser.
+                        </p>
+
+                    </div>
+
+                    <!-- PLAYER STATS -->
+                    <div class="player-card">
+
+                        <div class="player-avatar">
+                            🧑‍🚀
+                        </div>
+
+                        <div>
+
+                            <span class="muted">
+                                Explorer stats
+                            </span>
+
+                            <h3 id="playerLevel">
+                                Level 1 · Rookie
+                            </h3>
+
+                            <strong id="playerXP">
+                                0 XP
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- LEVEL PROGRESS -->
+                <div class="level-track">
+
+                    <div class="level-label">
+
+                        <span id="levelProgressLabel">
+                            0 / 100 XP to next level
+                        </span>
+
+                        <span id="levelLabel">
+                            LEVEL 1
+                        </span>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-fill"
+                            id="levelProgress"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+                <div class="leaderboard" id="leaderboard"></div>
+
+                <button class="button secondary reset-btn" id="resetProgress">
+                    Reset my progress
+                </button>
+
+            </section>
+
+            <!-- DISCLAIMER -->
+            <section class="disclaimer">
+
+                <strong>Learning note:</strong>
+
+                NutriQuest is educational and not medical advice.
+                Nutrient needs vary with age and other factors.
+                Deficiency symptoms can have many causes.
+                Supplements should be considered with advice
+                from a qualified healthcare professional.
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a class="brand" href="#home">
+
+            <span class="brand-mark">
+                N
+            </span>
+
+            NutriQuest
+
+        </a>
+
+        <p>
+            Made for curious minds · CSE102 Capstone
+        </p>
+
+        <a href="#home">
+            Back to top ↑
+        </a>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
