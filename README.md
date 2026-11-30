@@ -1,4 +1,4 @@
-#NutriQuest_Capstone
+# NutriQuest Capstone
 
 An interactive nutrition education website using HTML5, CSS3 and beginner-friendly JavaScript.
 
